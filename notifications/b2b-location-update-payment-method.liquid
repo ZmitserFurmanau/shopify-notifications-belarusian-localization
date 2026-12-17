@@ -1,7 +1,7 @@
-{% capture email_title %}Абнавіце спосаб аплаты для падразьдзяленьня {{ location_name }} крамы {{ shop.name }}{% endcapture %}
+{% capture email_title %}Абнавеце спосаб аплаты для падразьдзяленьня {{ location_name }} крамы {{ shop.name }}{% endcapture %}
 {% capture email_greeting %}Вітаем, {{display_name}},{% endcapture %}
 {% capture email_body %}
-  Вы атрымліваеце гэты ліст, бо запытвалі абнаўленьне спосабу аплаты для падразьдзяленьня {{ location_name }} крамы {{ shop.name }}, альбо ўзьнікла праблема з апрацоўкай вашых плацяжоў. Зьвяжыцеся з вашай фінансавай установай, каб пераканацца, што плацёжная інфармацыя правільная, або абнавіце спосаб аплаты самастойна.
+  Вы атрымліваеце гэты ліст, бо запытвалі абнаўленьне спосабу аплаты для падразьдзяленьня {{ location_name }} крамы {{ shop.name }}, альбо ўзьнікла праблема з апрацоўкай вашых плацяжоў. Зьвяжыцеся з вашай фінансавай установай, каб пераканацца, што плацежная інфармацыя правільная, або абнавіце спосаб аплаты самастойна.
 {% endcapture %}
 
 <!DOCTYPE html>
@@ -74,7 +74,7 @@
                 <td class="actions__cell">
                   <table class="button main-action-cell">
                     <tr>
-                      <td class="button__cell"><a href="{{ email_confirmation_url }}" class="button__text">Абнавіць плацёжную інфармацыю</a></td>
+                      <td class="button__cell"><a href="{{ email_confirmation_url }}" class="button__text">Абнавіць плацежную інфармацыю</a></td>
                     </tr>
                   </table>
                 </td>

@@ -1,9 +1,9 @@
 {% if refund_line_items.size == item_count %}
-  {% capture email_title %}Вашая замова была вернутая{% endcapture %}
+  {% capture email_title %}Сродкі за замову вернутыя{% endcapture %}
 {% elsif refund_line_items.size == 0 %}
   {% capture email_title %}Вы атрымалі вяртаньне сродкаў{% endcapture %}
 {% else %}
-  {% capture email_title %}Частка тавараў з вашай замовы была вернутая{% endcapture %}
+  {% capture email_title %}Сродкі за частку тавараў вернутыя{% endcapture %}
 {% endif %}
 {% capture email_body %}Агульная сума вяртаньня: <strong>{{ amount | money_with_currency }}</strong>. Можа спатрэбіцца да 10 дзён, каб вяртаньне зьявілася на вашым рахунку.{% endcapture %}
 
@@ -205,7 +205,7 @@
               {% if group.deliverable? %}
                 <span class="order-list__item-variant">Для: {{ group.display_title }}</span><br/>
               {% else %}
-                <span class="order-list__item-variant">У складзе: {{ group.display_title }}</span><br/>
+                <span class="order-list__item-variant">У камплекце: {{ group.display_title }}</span><br/>
               {% endif %}
             {% endfor %}
           {% endif %}
@@ -376,7 +376,7 @@
               {% if group.deliverable? %}
                 <span class="order-list__item-variant">Для: {{ group.display_title }}</span><br/>
               {% else %}
-                <span class="order-list__item-variant">У складзе: {{ group.display_title }}</span><br/>
+                <span class="order-list__item-variant">У камплекце: {{ group.display_title }}</span><br/>
               {% endif %}
             {% endfor %}
           {% endif %}
@@ -811,7 +811,7 @@
 
       {% if total_discounts > 0 %}
         <p class="total-discount">
-          Вы захавалі <span class="total-discount--amount">{{ total_discounts | money }}</span>
+          Вы зэканомілі <span class="total-discount--amount">{{ total_discounts | money }}</span>
         </p>
       {% endif %}
 

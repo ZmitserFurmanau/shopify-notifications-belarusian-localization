@@ -26,10 +26,10 @@
 {% endif %}
 <br>
 <p><strong>Спосаб дастаўкі:</strong></p>
-<p>{% if shipping_method %}{{ shipping_method.title }}{% else %}None{% endif %}</p>
+<p>{% if shipping_method %}{{ shipping_method.title }}{% else %}Няма{% endif %}</p>
 <br>
 <p><strong>Нумар адсочваньня:</strong></p>
-<p>{% if fulfillment.tracking_number %}{{ fulfillment.tracking_number }}{% else %}None{% endif %}</p>
+<p>{% if fulfillment.tracking_number %}{{ fulfillment.tracking_number }}{% else %}Няма{% endif %}</p>
 <br>
 <p><strong>Электронная пошта пакупніка(-цы):</strong></p>
 <p>{{ email }}</p>

@@ -22,7 +22,7 @@
 | Payment method | Спосаб аплаты |
 | Pickup | Атрыманьне |
 | Pickup location | Месца атрыманьня |
-| Refund | Вяртаньне грошай |
+| Refund | Вяртаньне сродкаў |
 | Return | Вяртаньне |
 | Shipment | Адпраўленьне |
 | Shipping | Дастаўка |
@@ -32,3 +32,8 @@
 | Total due | Агульная сума да аплаты |
 | Tracking number | Нумар для адсочваньня |
 | View your order | Перайсьці да замовы |
+| Exchange | Абмен |
+| Included in bundle | У камплекце |
+| Receipt | Квітанцыя |
+| Returned items | Вернутыя тавары |
+| You saved | Вы зэканомілі |

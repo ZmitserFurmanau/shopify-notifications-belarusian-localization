@@ -1,6 +1,6 @@
 {% capture email_title %}
   {% if payment_terms %}
-    Пацьвердзіце замову, каб завяршыць пакупку
+    Пацьвердзеце замову, каб завяршыць пакупку
   {% else %}
     Завяршыце вашую пакупку
   {% endif %}
@@ -337,7 +337,7 @@
               {% if group.deliverable? %}
                 <span class="order-list__item-variant">Для: {{ group.display_title }}</span><br/>
               {% else %}
-                <span class="order-list__item-variant">У складзе: {{ group.display_title }}</span><br/>
+                <span class="order-list__item-variant">У камплекце: {{ group.display_title }}</span><br/>
               {% endif %}
             {% endfor %}
           {% endif %}
@@ -795,7 +795,7 @@
 
       {% if total_discounts > 0 %}
         <p class="total-discount">
-          Вы захавалі <span class="total-discount--amount">{{ total_discounts | money }}</span>
+          Вы зэканомілі <span class="total-discount--amount">{{ total_discounts | money }}</span>
         </p>
       {% endif %}
 

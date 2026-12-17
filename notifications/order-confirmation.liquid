@@ -53,7 +53,7 @@
         {% endcase %}
       {% endif %}
         {% if delivery_instructions != blank  %}
-          <p><b>Delivery information:</b> {{ delivery_instructions }}</p>
+          <p><b>Інфармацыя пра дастаўку:</b> {{ delivery_instructions }}</p>
         {% endif %}
       {% unless delivery_method_types.size > 1 %}
         {% if consolidated_estimated_delivery_time %}
@@ -486,7 +486,7 @@
               {% if group.deliverable? %}
                 <span class="order-list__item-variant">Для: {{ group.display_title }}</span><br/>
               {% else %}
-                <span class="order-list__item-variant">У складзе: {{ group.display_title }}</span><br/>
+                <span class="order-list__item-variant">У камплекце: {{ group.display_title }}</span><br/>
               {% endif %}
             {% endfor %}
           {% endif %}
@@ -1176,7 +1176,7 @@
               {% if group.deliverable? %}
                 <span class="order-list__item-variant">Для: {{ group.display_title }}</span><br/>
               {% else %}
-                <span class="order-list__item-variant">У складзе: {{ group.display_title }}</span><br/>
+                <span class="order-list__item-variant">У камплекце: {{ group.display_title }}</span><br/>
               {% endif %}
             {% endfor %}
           {% endif %}
@@ -2162,7 +2162,7 @@
               {% if group.deliverable? %}
                 <span class="order-list__item-variant">Для: {{ group.display_title }}</span><br/>
               {% else %}
-                <span class="order-list__item-variant">У складзе: {{ group.display_title }}</span><br/>
+                <span class="order-list__item-variant">У камплекце: {{ group.display_title }}</span><br/>
               {% endif %}
             {% endfor %}
           {% endif %}
@@ -2485,7 +2485,7 @@
               {% if group.deliverable? %}
                 <span class="order-list__item-variant">Для: {{ group.display_title }}</span><br/>
               {% else %}
-                <span class="order-list__item-variant">У складзе: {{ group.display_title }}</span><br/>
+                <span class="order-list__item-variant">У камплекце: {{ group.display_title }}</span><br/>
               {% endif %}
             {% endfor %}
           {% endif %}
@@ -3379,7 +3379,7 @@
             <tr class="subtotal-line">
               <td></td>
               <td class="subtotal-line__value total-discount">
-                  Вы захавалі <span class="total-discount--amount">{{ total_discounts | money }}</span>
+                  Вы зэканомілі <span class="total-discount--amount">{{ total_discounts | money }}</span>
               </td>
             </tr>
           {% endif %}
@@ -3465,7 +3465,7 @@
           <tr class="subtotal-line">
             <td></td>
             <td class="subtotal-line__value total-discount">
-                Вы захавалі <span class="total-discount--amount">{{ total_discounts | money }}</span>
+                Вы зэканомілі <span class="total-discount--amount">{{ total_discounts | money }}</span>
             </td>
           </tr>
         {% endif %}
@@ -3486,7 +3486,7 @@
           <tr class="subtotal-line">
             <td></td>
             <td class="subtotal-line__value total-discount">
-                Вы захавалі <span class="total-discount--amount">{{ total_discounts | money }}</span>
+                Вы зэканомілі <span class="total-discount--amount">{{ total_discounts | money }}</span>
             </td>
           </tr>
         {% endif %}

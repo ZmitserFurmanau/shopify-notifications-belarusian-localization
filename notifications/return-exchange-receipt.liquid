@@ -1,0 +1,160 @@
+{% capture email_title %}{% if return.exchange_line_items.size > 0 %}Абмен{% else %}Вяртаньне{% endif %} — квітанцыя ад {{ shop.name }}{% endcapture %}
+{% capture email_body %}Тавары вернутыя / абмененыя. Ніжэй — зьмест вашага вяртаньня{% if return.exchange_line_items.size > 0 %} й абмену{% endif %}.{% endcapture %}
+
+<!DOCTYPE html>
+<html lang="be">
+  <head>
+  <title>{{ email_title }}</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width">
+  <link rel="stylesheet" type="text/css" href="/assets/notifications/styles.css">
+  <style>
+    .button__cell { background: {{ shop.email_accent_color }}; }
+    .actions-buttons .button__cell--primary { background-color: {{ shop.email_accent_color }}; }
+    a, a:hover, a:active, a:visited { color: {{ shop.email_accent_color }}; }
+  </style>
+</head>
+
+  <body>
+    <table class="body">
+      <tr>
+        <td>
+          <table class="header row">
+  <tr>
+    <td class="header__cell">
+      <center>
+
+        <table class="container">
+          <tr>
+            <td>
+
+              <table class="row">
+                <tr>
+                  <td class="shop-name__cell">
+                    {%- if shop.email_logo_url %}
+                      <img src="{{shop.email_logo_url}}" alt="{{ shop.name }}" width="{{ shop.email_logo_width }}">
+                    {%- else %}
+                      <h1 class="shop-name__text">
+                        <a href="{{shop.url}}">{{ shop.name }}</a>
+                      </h1>
+                    {%- endif %}
+                  </td>
+
+                </tr>
+              </table>
+
+            </td>
+          </tr>
+        </table>
+
+      </center>
+    </td>
+  </tr>
+</table>
+
+          <table class="row content">
+  <tr>
+    <td class="content__cell">
+      <center>
+        <table class="container">
+          <tr>
+            <td>
+
+            <h2>Тавары вернутыя / абмененыя</h2>
+            <p>{{ email_body }}</p>
+
+            {% if return.line_items.size > 0 %}
+            <h3>Вернутыя тавары</h3>
+            <table class="row">
+              {% for line_item in return.line_items %}
+              <tr class="order-list__item">
+                <td class="order-list__item__cell">
+                  <span class="order-list__item-title">{{ line_item.title_without_variant }}&nbsp;&times;&nbsp;{{ line_item.quantity }}</span><br/>
+                  {% if line_item.variant and line_item.variant.title != 'Default Title' %}
+                    <span class="order-list__item-variant">{{ line_item.variant.title }}</span><br/>
+                  {% endif %}
+                  {% for group in line_item.groups %}
+                    {% if group.deliverable? %}
+                      <span class="order-list__item-variant">Для: {{ group.display_title }}</span>
+                    {% else %}
+                      <span class="order-list__item-variant">У камплекце: {{ group.display_title }}</span>
+                    {% endif %}
+                    <br/>
+                  {% endfor %}
+                </td>
+                <td class="order-list__price-cell">
+                  <p class="order-list__item-price">
+                    {% if line_item.final_line_price > 0 %}-{{ line_item.final_line_price | money }}{% else %}Задарма{% endif %}
+                  </p>
+                </td>
+              </tr>
+              {% endfor %}
+            </table>
+            {% endif %}
+
+            {% if return.exchange_line_items.size > 0 %}
+            <h3>Тавары, якія вы атрымаеце</h3>
+            <table class="row">
+              {% for line_item in return.exchange_line_items %}
+              <tr class="order-list__item">
+                <td class="order-list__item__cell">
+                  <span class="order-list__item-title">{{ line_item.title_without_variant }}&nbsp;&times;&nbsp;{{ line_item.quantity }}</span><br/>
+                  {% if line_item.variant and line_item.variant.title != 'Default Title' %}
+                    <span class="order-list__item-variant">{{ line_item.variant.title }}</span><br/>
+                  {% endif %}
+                  {% for group in line_item.groups %}
+                    {% if group.deliverable? %}
+                      <span class="order-list__item-variant">Для: {{ group.display_title }}</span>
+                    {% else %}
+                      <span class="order-list__item-variant">У камплекце: {{ group.display_title }}</span>
+                    {% endif %}
+                    <br/>
+                  {% endfor %}
+                </td>
+                <td class="order-list__price-cell">
+                  <p class="order-list__item-price">
+                    {% if line_item.final_line_price > 0 %}{{ line_item.final_line_price | money }}{% else %}Задарма{% endif %}
+                  </p>
+                </td>
+              </tr>
+              {% endfor %}
+            </table>
+            {% endif %}
+
+            <h3>Вяртаньне сродкаў</h3>
+            <p>Сродкі за вернутыя тавары будуць вернутыя на ваш першапачатковы спосаб аплаты. Можа спатрэбіцца да 10 дзён, каб вяртаньне зьявілася на вашым рахунку.</p>
+            {% if return.line_items_subtotal_price %}
+            <p>Агульная сума вернутых тавараў: <strong>{{ return.line_items_subtotal_price | money }}</strong></p>
+            {% endif %}
+
+            </td>
+          </tr>
+        </table>
+      </center>
+    </td>
+  </tr>
+</table>
+          <table class="row footer">
+  <tr>
+    <td class="footer__cell">
+      <center>
+        <table class="container">
+          <tr>
+            <td>
+
+              <p class="disclaimer__subtext">Калі ў вас узьнікнуць пытаньні, адкажыце на гэты ліст або зьвяжыцеся з намі: <a href="mailto:{{ shop.email }}">{{ shop.email }}</a></p>
+            </td>
+          </tr>
+        </table>
+      </center>
+    </td>
+  </tr>
+</table>
+
+<img src="{{ 'notifications/spacer.png' | shopify_asset_url }}" class="spacer" height="1" />
+
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

@@ -270,7 +270,7 @@
               {% if group.deliverable? %}
                 <span class="order-list__item-variant">Для: {{ group.display_title }}</span><br/>
               {% else %}
-                <span class="order-list__item-variant">У складзе: {{ group.display_title }}</span><br/>
+                <span class="order-list__item-variant">У камплекце: {{ group.display_title }}</span><br/>
               {% endif %}
             {% endfor %}
           {% endif %}
@@ -565,7 +565,7 @@
               {% if group.deliverable? %}
                 <span class="order-list__item-variant">Для: {{ group.display_title }}</span><br/>
               {% else %}
-                <span class="order-list__item-variant">У складзе: {{ group.display_title }}</span><br/>
+                <span class="order-list__item-variant">У камплекце: {{ group.display_title }}</span><br/>
               {% endif %}
             {% endfor %}
           {% endif %}
@@ -1099,7 +1099,7 @@
             <tr class="subtotal-line">
               <td></td>
               <td class="subtotal-line__value total-discount">
-                  Вы захавалі <span class="total-discount--amount">{{ total_discounts | money }}</span>
+                  Вы зэканомілі <span class="total-discount--amount">{{ total_discounts | money }}</span>
               </td>
             </tr>
           {% endif %}
@@ -1185,7 +1185,7 @@
           <tr class="subtotal-line">
             <td></td>
             <td class="subtotal-line__value total-discount">
-                Вы захавалі <span class="total-discount--amount">{{ total_discounts | money }}</span>
+                Вы зэканомілі <span class="total-discount--amount">{{ total_discounts | money }}</span>
             </td>
           </tr>
         {% endif %}
@@ -1206,7 +1206,7 @@
           <tr class="subtotal-line">
             <td></td>
             <td class="subtotal-line__value total-discount">
-                Вы захавалі <span class="total-discount--amount">{{ total_discounts | money }}</span>
+                Вы зэканомілі <span class="total-discount--amount">{{ total_discounts | money }}</span>
             </td>
           </tr>
         {% endif %}
